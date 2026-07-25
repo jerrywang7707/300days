@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>300 Days With You</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="glass-filter" aria-hidden="true" focusable="false">
+      <filter id="fluidGlassDistort">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise">
+          <animate attributeName="baseFrequency" dur="9s" values="0.012 0.028;0.018 0.018;0.012 0.028" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <main class="phone-shell" aria-live="polite">
+      <section class="cover-screen" id="coverScreen">
+        <div class="soft-bg" aria-hidden="true">
+          <span class="dotted-loop"></span>
+          <span class="charm charm-heart">💕</span>
+          <span class="charm charm-flower">🌸</span>
+          <span class="charm charm-volleyball">🏐</span>
+          <span class="charm charm-tower">🗼</span>
+          <span class="charm charm-wave">🌊</span>
+          <span class="flower flower-one">✿</span>
+          <span class="flower flower-two">✿</span>
+          <span class="spark spark-one"></span>
+          <span class="spark spark-two"></span>
+        </div>
+
+        <article class="invite-card">
+          <div class="card-top">
+            <p class="label">To Eumi 🌽 :</p>
+            <div class="avatar" aria-label="Cute heart picture">
+              <img src="assets/cover-heart.png" alt="A cute white mouse making a heart with its hands" />
+            </div>
+          </div>
+          <div class="scallop" aria-hidden="true"></div>
+          <div class="card-body">
+            <span class="pink-rule"></span>
+            <h1 class="hey-girl">Hey Girl,</h1>
+            <h2 class="cover-message">
+              <span class="message-line">you receive a new invitation</span>
+              <span class="message-line">from the most</span>
+              <span class="trait-row" aria-label="handsome, cute, smart, brilliant">
+                <button class="trait" type="button" data-trait="handsome">handsome</button>
+                <button class="trait" type="button" data-trait="cute">cute</button>
+                <button class="trait" type="button" data-trait="smart">smart</button>
+                <button class="trait" type="button" data-trait="brilliant">brilliant</button>
+              </span>
+              <span class="mouse-note">
+                <button class="mouse-pop" type="button" data-trait="mouse" aria-label="Open mouse photo">🐭</button>
+                <span class="tap-hint">tap the bubbles</span>
+              </span>
+            </h2>
+            <p>Will you open it?</p>
+            <div class="cover-actions">
+              <button class="primary-btn" id="openBtn" type="button">Yes</button>
+              <button class="tease-btn" id="runawayBtn" type="button">No</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="reject-alert hidden" id="rejectAlert" role="alertdialog" aria-labelledby="rejectTitle" aria-modal="true">
+          <div class="reject-card">
+            <img src="assets/reject-mouse.png" alt="A shocked white mouse looking straight ahead" />
+            <h2 id="rejectTitle">Are you sure you wanna reject the mouse?</h2>
+            <button class="primary-btn" id="rescueYesBtn" type="button">You don't have an option</button>
+          </div>
+        </div>
+
+        <div class="trait-popover hidden" id="traitPopover" role="dialog" aria-modal="true" aria-label="Trait photo">
+          <div class="trait-photo-card">
+            <button class="close-btn" id="closeTraitPopover" type="button" aria-label="Close">×</button>
+            <img id="traitImage" src="assets/trait-handsome.jpeg" alt="Trait photo" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-screen hidden" id="homeScreen">
+        <button class="home-back-btn" id="homeBackBtn" type="button">&lt;- back</button>
+        <header class="home-header">
+          <div>
+            <p class="label">300 DAYS WITH YOU</p>
+            <h1>Our little date box</h1>
+          </div>
+        </header>
+
+        <section class="music-player" id="musicBtn" aria-label="Playlist">
+          <div class="album-cover cover-cruel" id="albumCover">
+            <img id="albumCoverImage" src="assets/cover-cruel-summer.png" alt="" />
+          </div>
+          <div class="track-copy">
+            <strong id="trackTitle">Cruel Summer</strong>
+            <span id="trackArtist">Taylor Swift</span>
+            <small id="trackStatus">tap play when the song file is added</small>
+            <div class="player-controls">
+              <button class="player-btn previous" id="prevTrackBtn" type="button" aria-label="Previous song"></button>
+              <button class="player-btn play-btn" id="playTrackBtn" type="button" aria-label="Play song" aria-pressed="false">
+                <span class="play-triangle"></span>
+              </button>
+              <button class="player-btn next" id="nextTrackBtn" type="button" aria-label="Next song"></button>
+              <span class="heart-control" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="block-grid">
+          <button class="feature-card pink" type="button" data-panel="datePanel">
+            <span class="card-number">01</span>
+            <strong>300-Day Date Ideas</strong>
+          </button>
+          <button class="feature-card yellow" type="button" data-panel="galleryPanel">
+            <span class="card-number">02</span>
+            <strong>Our Memories</strong>
+          </button>
+          <button class="feature-card lavender" type="button" data-panel="letterPanel">
+            <span class="card-number">03</span>
+            <strong>A secret envelope</strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="date-screen hidden" id="dateScreen">
+        <button class="back-btn" id="dateBackBtn" type="button">&lt;- back</button>
+        <article class="date-page-card">
+          <p class="label">DATE MENU</p>
+          <h1>Choose our 300-day date</h1>
+          <form class="date-planner" id="datePlanner">
+            <fieldset class="date-question">
+              <legend>Which date u wanna hangout?</legend>
+              <label class="date-picker">
+                <span aria-hidden="true">📅</span>
+                <input id="dateChoice" name="date" type="date" required />
+              </label>
+            </fieldset>
+
+            <fieldset class="date-question">
+              <legend>What food u want?</legend>
+              <div class="option-grid">
+                <label><input type="radio" name="food" value="Korean food 🥩" required /> Korean food 🥩</label>
+                <label><input type="radio" name="food" value="Japanese food 🍣" /> Japanese food 🍣</label>
+                <label><input type="radio" name="food" value="Italian food 🍝" /> Italian food 🍝</label>
+                <label><input type="radio" name="food" value="Chinese food 🍲" /> Chinese food 🍲</label>
+                <label class="other-option"><input type="radio" name="food" value="others" /> others <input name="foodOther" type="text" placeholder="write it here" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="date-question">
+              <legend>What else should we do on that day?</legend>
+              <div class="option-grid">
+                <label><input type="radio" name="activity" value="movie 🍿" required /> movie 🍿</label>
+                <label><input type="radio" name="activity" value="shopping 🛍️" /> shopping 🛍️</label>
+                <label><input type="radio" name="activity" value="glass workshop 🪟" /> glass workshop 🪟</label>
+                <label class="other-option"><input type="radio" name="activity" value="others" /> others <input name="activityOther" type="text" placeholder="write it here" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="date-question">
+              <legend>What gift u want?</legend>
+              <div class="option-grid">
+                <label><input type="radio" name="gift" value="flower 🌺" required /> flower 🌺</label>
+                <label><input type="radio" name="gift" value="pop mart 🧸" /> pop mart 🧸</label>
+                <label><input type="radio" name="gift" value="dessert 🍮" /> dessert 🍮</label>
+                <label><input type="radio" name="gift" value="secret gift 🎁" /> secret gift 🎁</label>
+                <label class="other-option"><input type="radio" name="gift" value="others" /> others <input name="giftOther" type="text" placeholder="write it here" /></label>
+              </div>
+            </fieldset>
+
+            <button class="submit-cutie" type="submit">Submit it to the Cutie</button>
+          </form>
+
+          <div class="date-result hidden" id="dateResult" role="dialog" aria-modal="true" aria-label="Cutie date plan" aria-live="polite">
+            <article class="date-result-card">
+              <button class="close-btn date-result-close" id="closeDateResult" type="button" aria-label="Close">×</button>
+              <p class="label">SCREENSHOT THIS</p>
+              <h2>Cutie date plan</h2>
+              <dl>
+                <div><dt>Date</dt><dd id="resultDate">-</dd></div>
+                <div><dt>Food</dt><dd id="resultFood">-</dd></div>
+                <div><dt>Plan</dt><dd id="resultActivity">-</dd></div>
+                <div><dt>Gift</dt><dd id="resultGift">-</dd></div>
+              </dl>
+              <p class="screenshot-note">Take a screenshot and send it to me.</p>
+            </article>
+          </div>
+        </article>
+      </section>
+
+      <section class="letter-screen hidden" id="letterScreen">
+        <button class="back-btn" id="letterBackBtn" type="button">&lt;- back</button>
+        <article class="letter-page-card">
+          <p class="label">SECRET ENVELOPE</p>
+          <h1>A letter for you</h1>
+          <div class="envelope-stage">
+            <button class="envelope-scene" id="envelopeOpenBtn" type="button" aria-expanded="false">
+              <span class="closed-envelope" aria-hidden="true">
+                <span class="envelope-back"></span>
+                <span class="envelope-letter-peek"></span>
+                <span class="envelope-front"></span>
+                <span class="envelope-flap"></span>
+                <span class="envelope-heart">♡</span>
+              </span>
+              <span class="envelope-tap">tap to open</span>
+            </button>
+          </div>
+
+          <div class="letter-reveal" id="letterReveal" role="dialog" aria-modal="true" aria-label="Handwritten letter">
+            <article class="letter-window">
+              <button class="close-btn letter-close" id="closeLetterReveal" type="button" aria-label="Close">×</button>
+              <img src="assets/letter-300-days.jpg" alt="Handwritten 300 days anniversary letter" />
+            </article>
+          </div>
+        </article>
+      </section>
+
+      <section class="blank-screen hidden" id="blankScreen">
+        <button class="back-btn" id="backBtn" type="button">&lt;- back</button>
+        <article class="blank-card memory-card">
+          <div class="sphere-root" aria-label="Clickable memory gallery">
+            <p class="click-hint">clickable!</p>
+            <div class="sphere-main">
+              <div class="stage">
+                <div class="sphere"></div>
+              </div>
+              <div class="overlay" aria-hidden="true"></div>
+              <div class="overlay--blur" aria-hidden="true"></div>
+              <div class="edge-fade edge-fade--top" aria-hidden="true"></div>
+              <div class="edge-fade edge-fade--bottom" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="memory-story hidden" id="memoryStory" role="dialog" aria-modal="true" aria-label="Memory story">
+          <article class="story-card">
+            <button class="close-btn" id="closeMemoryStory" type="button" aria-label="Close">×</button>
+            <div class="story-photo" id="storyPhoto" aria-hidden="true"></div>
+            <h2 id="storyTitle">Memory 01</h2>
+            <p id="storyText">Story card ready for your photo memory.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button class="close-btn" id="closeModal" type="button" aria-label="Close">×</button>
+
+        <section class="panel hidden" id="datePanel">
+          <p class="label">DATE MENU</p>
+          <h2 id="modalTitle">Choose our 300-day date</h2>
+        </section>
+
+        <section class="panel hidden" id="lovePanel">
+          <p class="label">LOVE LIST</p>
+          <h2>300 things I love about you</h2>
+          <ol class="love-list">
+            <li>Your laugh makes distance feel smaller.</li>
+            <li>You make ordinary days feel like they have a secret sparkle.</li>
+            <li>You are my favorite notification.</li>
+            <li>Placeholder for your real reason.</li>
+            <li>Placeholder for your real reason.</li>
+          </ol>
+        </section>
+
+        <section class="panel hidden" id="letterPanel">
+          <p class="label">LETTER</p>
+          <h2>An envelope for you</h2>
+          <div class="envelope">
+            <div class="flap"></div>
+            <p>My love, happy 300 days. I wish I could hand this to you in person, but for now I made this tiny place for us.</p>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="galleryPanel">
+          <p class="label">GALLERY</p>
+          <h2>Photo gallery</h2>
+          <div class="gallery-grid">
+            <div class="photo-slot">Photo 1</div>
+            <div class="photo-slot">Photo 2</div>
+            <div class="photo-slot">Photo 3</div>
+            <div class="photo-slot">Photo 4</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <audio id="bgMusic"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
